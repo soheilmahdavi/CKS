@@ -58,23 +58,23 @@ Ssh node01
 
 1- To start with you can run `watch crictl ps` to see which components are not running or having issues. For example if kubelet is not working: 
 
-1- On that node, fix the `kubelet`  
+2- On that node, fix the `kubelet`  
 
-1- Edit the `kubelet config` file and change/replace the line as shown below in the code `vim /var/lib/kubelet/config.yaml` 
+3- Edit the `kubelet config` file and change/replace the line as shown below in the code `vim /var/lib/kubelet/config.yaml` 
 
-1- anonymous: 
+4- anonymous: 
 
     enabled: true #Delete this 
 
     enabled: false #Replace by this 
 
-1- authorization: 
+5- authorization: 
 
     mode: AlwaysAllow #Delete this 
 
     mode: Webhook #Replace by this 
 
-1- Now restart the kubelet service using below command
+6- Now restart the kubelet service using below command
 
 ```bash
 systemctl restart kubelet 
