@@ -31,21 +31,21 @@ You must resolve issues that a CIS Benchmark tool found for the kubeadm provisio
 
 ### Task
 
-● Fix all issues via configuration and restart the affected components to ensure the new settings take effect.
+    ● Fix all issues via configuration and restart the affected components to ensure the new settings take effect.
 
-● Fix all of the following violations that were found against the kubelet:
+    ● Fix all of the following violations that were found against the kubelet:
 
-● The cluster uses the Docker Engine as its container runtime. If needed, use the docker command to troubleshoot running containers 
+    ● The cluster uses the Docker Engine as its container runtime. If needed, use the docker command to troubleshoot running containers 
 
-● Ensure that the `anonymous-auth` argument is set to `false` 
+    ● Ensure that the `anonymous-auth` argument is set to `false` 
 
-● Ensure that the `-authorization-mode` argument is not set to `AlwaysAllow` 
+    ● Ensure that the `-authorization-mode` argument is not set to `AlwaysAllow` 
 
-● Use Webhook authentication/authorization where possible. 
+    ● Use Webhook authentication/authorization where possible. 
 
-● Fix all of the following violations that were found against etcd: 
+    ● Fix all of the following violations that were found against etcd: 
 
-● Ensure that the `-client-cert-auth argument` is set to true. 
+    ● Ensure that the `-client-cert-auth argument` is set to true. 
 
 
 ### Solution
@@ -64,15 +64,15 @@ Ssh node01
 
 1- anonymous: 
 
-    * enabled: true #Delete this 
+    enabled: true #Delete this 
 
-    * enabled: false #Replace by this 
+    enabled: false #Replace by this 
 
 1- authorization: 
 
-    * mode: AlwaysAllow #Delete this 
+    mode: AlwaysAllow #Delete this 
 
-    * mode: Webhook #Replace by this 
+    mode: Webhook #Replace by this 
 
 1- Now restart the kubelet service using below command
 
