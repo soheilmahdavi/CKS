@@ -80,3 +80,14 @@ Ssh node01
 systemctl restart kubelet 
 ```
 
+7- To see what all issues are present based on benchmark run -  
+
+```bash
+kube-bench run --targets master 
+```
+
+8- Below will be the example output which will show the failures or issues 
+
+![alt text](image.png)
+
+---
